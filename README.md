@@ -4,36 +4,44 @@ A reusable multi-tenancy boilerplate using [stancl/tenancy](https://tenancyforla
 
 ## Features
 
--   ✅ **Database-per-tenant** architecture
--   ✅ **Path-based tenant identification** (`/{tenant-slug}/api/...`)
--   ✅ **User resource syncing** between central and tenant databases
--   ✅ **Laravel Passport** integration for API authentication
--   ✅ **Spatie Permission** for role-based access control
--   ✅ **ULID** for tenant IDs (sortable, collision-resistant)
--   ✅ **Optional Nusawork SSO** integration (commented out by default)
+-  ✅ **Database-per-tenant** architecture
+-  ✅ **Path-based tenant identification** (`/{tenant-slug}/api/...`)
+-  ✅ **User resource syncing** between central and tenant databases
+-  ✅ **Laravel Passport** integration for API authentication
+-  ✅ **Spatie Permission** for role-based access control
+-  ✅ **ULID** for tenant IDs (sortable, collision-resistant)
+-  ✅ **Optional Nusawork SSO** integration (commented out by default)
 
 ## Requirements
 
--   PHP 8.2+
--   Laravel 12.x
--   MySQL 8.0+ or PostgreSQL 13+
--   Composer
+-  PHP 8.2+
+-  Laravel 12.x
+-  MySQL 8.0+ or PostgreSQL 13+
+-  Composer
 
 ## Installation
 
-### 1. Copy Boilerplate Files
+### Quick Install (Recommended)
 
-Copy the boilerplate directory contents to your Laravel project:
+Use the installer script for automatic setup:
 
 ```bash
-# Create new Laravel project (if not exists)
-composer create-project laravel/laravel my-app
+# Install to existing Laravel project
+./install.sh /path/to/your/laravel/project
 
-# Copy boilerplate files
-cp -r boilerplate/* my-app/
+# Or create a new Laravel project and install
+./install.sh --new my-new-project
 ```
 
-### 2. Install Required Packages
+The installer will:
+
+-  ✅ Copy all boilerplate files
+-  ✅ Install required composer packages
+-  ✅ Add environment variables to `.env`
+
+### Manual Installation
+
+If you prefer manual setup:
 
 ```bash
 composer require stancl/tenancy:^3.9
@@ -198,17 +206,17 @@ Route::middleware(['auth:api'])->group(function () {
 
 1. Uncomment Nusawork-related code in:
 
-    - `app/Models/TenantUser.php`
-    - `app/Listeners/SyncOAuthDataToTenant.php`
-    - Migration files
+   -  `app/Models/TenantUser.php`
+   -  `app/Listeners/SyncOAuthDataToTenant.php`
+   -  Migration files
 
 2. Add Nusawork columns to migrations:
 
-    ```php
-    $table->string('nusawork_id')->nullable();
-    $table->boolean('is_nusawork_integrated')->default(false);
-    $table->timestamp('nusawork_integrated_at')->nullable();
-    ```
+   ```php
+   $table->string('nusawork_id')->nullable();
+   $table->boolean('is_nusawork_integrated')->default(false);
+   $table->timestamp('nusawork_integrated_at')->nullable();
+   ```
 
 3. Implement SSO token exchange logic
 
