@@ -1,0 +1,72 @@
+{
+    "name": "your-vendor/multi-tenant-app",
+    "type": "project",
+    "description": "Multi-tenant Laravel application boilerplate",
+    "keywords": [
+        "laravel",
+        "multi-tenant",
+        "tenancy"
+    ],
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.0",
+        "laravel/passport": "^12.0",
+        "laravel/tinker": "^2.10",
+        "owen-it/laravel-auditing": "^14.0",
+        "spatie/laravel-permission": "^6.0",
+        "stancl/tenancy": "^3.9"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.23",
+        "laravel/pint": "^1.13",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.0",
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "post-update-cmd": [
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+        ],
+        "setup": [
+            "composer install",
+            "cp .env.example .env",
+            "php artisan key:generate",
+            "php artisan passport:keys --force",
+            "php artisan migrate",
+            "php artisan passport:client --personal",
+            "php artisan storage:link"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
